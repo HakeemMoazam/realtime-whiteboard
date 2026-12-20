@@ -15,8 +15,10 @@ A real-time collaborative whiteboard built from scratch with **FastAPI**, **WebS
 - **Lightweight stack** — zero frontend frameworks, pure HTML/CSS/JS + FastAPI
 
 ## How It Works
-
-```text
-  [ Tab 1 ] ──(JSON over WS)──► [ FastAPI Relay ] ──► [ Tab 2 ]
-     ▲                                  │                 │
-     └────────────────◄─────────────────┴─────────────────┘
+```mermaid
+flowchart LR
+    A[Tab 1] -- "JSON over WS" --> B[FastAPI Relay]
+    B -- "Broadcast" --> C[Tab 2]
+    C -- "JSON over WS" --> B
+    B -- "Broadcast" --> A
+```
